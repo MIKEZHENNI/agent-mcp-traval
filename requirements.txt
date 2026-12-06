@@ -1,0 +1,18 @@
+# Versions verified in the user's Conda langchain1.2 environment.
+langchain==1.2.12
+langgraph==1.1.2
+langgraph-checkpoint-sqlite==3.0.3
+filelock==4.0.12
+langchain-deepseek==1.0.1
+langchain-openai==1.1.11
+langchain-mcp-adapters==0.2.1
+mcp==1.27.0
+fastapi==0.135.1
+uvicorn==0.46.0
+httpx==0.28.1
+pydantic==2.12.5
+python-dotenv==1.2.1
+python-multipart==0.0.32
+pymilvus==2.6.12
+pypdf==6.10.2
+tzdata==2026.3

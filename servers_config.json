@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "weather": {"command": "{python}", "args": ["-m", "mcp_servers.weather"], "transport": "stdio"},
+    "files": {"command": "{python}", "args": ["-m", "mcp_servers.files"], "transport": "stdio"},
+    "maps": {"command": "{python}", "args": ["-m", "mcp_servers.maps"], "transport": "stdio"}
+  }
+}

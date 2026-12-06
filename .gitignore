@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.playwright-cli/
+.playwright/
+tmp/
+data/
+exports/
+volumes/
+output/
+.venv/
+venv/
+*.egg-info/

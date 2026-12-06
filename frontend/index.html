@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>行旅 · 让每一程更从容</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%235365e8'/%3E%3Cpath d='m27 11-6 14-10 4 5-13z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H5l-3 3V11a9 9 0 0 1 18 0Z"/><path d="M7 9h8M7 13h5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 5v14"/></symbol>
+    <symbol id="i-weather" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="M8 1v1M1 8h1M3 3l1 1m9-1-1 1M8 17h10a4 4 0 0 0 0-8 5 5 0 0 0-9 3 3 3 0 1 0-1 5Z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zm0 0v5h5M8 12h8M8 16h6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5C8 2 4 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-2-1-6-2-10 1zm0 0v15"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  </svg>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="行旅首页"><span class="brand-mark"><svg><use href="#i-compass"/></svg></span><span>行旅<small>TRAVEL COMPANION</small></span></a>
+      <button id="new-session" class="new-trip"><svg><use href="#i-plus"/></svg>开启新的旅程<span>Ctrl N</span></button>
+      <div class="nav-label">我的旅程 <span id="session-count">0</span></div>
+      <nav id="session-list" class="session-list" aria-label="历史旅程"><p class="subtle">正在加载旅程…</p></nav>
+      <div class="sidebar-bottom">
+        <div class="local-note"><span class="status-dot"></span>你的专属旅行工作台<small>对话与资料按旅程独立保存</small></div>
+        <a class="help-link" href="/docs" target="_blank" rel="noopener"><svg><use href="#i-book"/></svg>开发者接口文档<span>↗</span></a>
+        <div class="profile"><span class="avatar">旅</span><div>旅行探索者<small>让下一程，值得期待</small></div><span class="profile-spark">✦</span></div>
+      </div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar"><div class="breadcrumb"><button id="menu-toggle" class="icon-button mobile-only" aria-label="打开旅程列表"><svg><use href="#i-menu"/></svg></button><span>旅行工作台</span><span class="slash">/</span><strong id="current-title">新旅程</strong></div><button id="health-refresh" class="model-status" title="检查模型配置、工具与数据库连接"><span class="status-dot pending" id="global-dot"></span><span id="global-status">正在连接助手</span><svg><use href="#i-spark"/></svg></button></header>
+      <div class="workspace-grid">
+        <section class="conversation" aria-label="旅行对话">
+          <div class="chat-scroll" id="chat-scroll">
+            <section class="welcome" id="welcome">
+              <div class="eyebrow"><span></span> 每一个好旅程，都从一个想法开始</div>
+              <div class="welcome-hero"><div><h1>下一站，<br>让想法变成<span>旅程。</span></h1><p>从天气、路线到专属行程，<br>有我陪你一起，把出发安排得更从容。</p></div>
+                <svg class="journey-art" viewBox="0 0 300 220" aria-hidden="true"><defs><linearGradient id="mount" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d3dbfb"/><stop offset="1" stop-color="#edf1ff"/></linearGradient><linearGradient id="mount2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#aebcf4"/><stop offset="1" stop-color="#d7dffb"/></linearGradient></defs><circle cx="183" cy="100" r="86" fill="#edf0fc"/><circle cx="225" cy="57" r="20" fill="#f2cc8d"/><path d="M27 170 98 65l69 104Z" fill="url(#mount)"/><path d="m91 169 84-121 95 121Z" fill="url(#mount2)"/><path d="m151 83 24-35 25 34-15-6-11 12-12-11Z" fill="#fff" opacity=".85"/><path d="m79 93 19-28 22 33-17-6-9 7Z" fill="#fff" opacity=".8"/><ellipse cx="153" cy="177" rx="132" ry="17" fill="#e4e9fa"/><path d="M69 183c91-54 139 22 172-47" fill="none" stroke="#7888db" stroke-width="2" stroke-dasharray="5 6"/><g transform="translate(231 96)"><path d="M0 0c-11 0-19 8-19 19 0 15 19 32 19 32s19-17 19-32C19 8 11 0 0 0" fill="#6374e5"/><circle cy="18" r="6" fill="white"/></g><circle cx="69" cy="183" r="5" fill="#fff" stroke="#7485df" stroke-width="2"/><path d="m39 56 10 3-6 7 3-8 9-1" stroke="#b7c2e5" fill="none" stroke-width="1.5"/><path d="m135 27 7 3 8-2" stroke="#b7c2e5" fill="none" stroke-width="1.5"/></svg>
+              </div>
+              <div class="start-label">给灵感一个起点 <span>选择一个方向，或直接告诉我你的想法</span></div>
+              <div class="prompt-grid">
+                <button class="prompt-card" data-prompt="帮我安排杭州两天周末游，预算 1500 元，喜欢自然风景和当地美食。"><span class="prompt-icon purple"><svg><use href="#i-compass"/></svg></span><strong>规划一趟旅行</strong><small>把天数、预算和喜好交给我</small><span class="card-arrow">↗</span></button>
+                <button class="prompt-card" data-prompt="查询北京未来三天的天气，告诉我适合穿什么、出行要注意什么。"><span class="prompt-icon amber"><svg><use href="#i-weather"/></svg></span><strong>看看目的地天气</strong><small>带上合适的衣物，安心出发</small><span class="card-arrow">↗</span></button>
+                <button class="prompt-card" data-prompt="帮我查询广州到深圳的驾车路线，包括里程和预计时间。"><span class="prompt-icon mint"><svg><use href="#i-map"/></svg></span><strong>找到顺路的走法</strong><small>查询地点，安排合适的路线</small><span class="card-arrow">↗</span></button>
+                <button class="prompt-card" data-prompt="请先检索我在这个旅程上传的资料，根据其中的旅行偏好和预算，帮我制定行程。"><span class="prompt-icon blue"><svg><use href="#i-book"/></svg></span><strong>用资料定制行程</strong><small>让攻略更懂你的偏好</small><span class="card-arrow">↗</span></button>
+              </div>
+            </section>
+            <div id="messages" class="messages" aria-live="polite"></div>
+          </div>
+          <div class="composer-wrap">
+            <div id="review-actions" hidden><div class="quick-actions"><button type="button" data-review="确认导出">确认并导出 Markdown</button><button type="button" data-review="取消规划">取消规划</button></div></div>
+            <div class="quick-actions"><button data-prompt="请查询目的地的未来三天天气。"><svg><use href="#i-weather"/></svg>查天气</button><button data-prompt="请帮我规划驾车路线，先问我起点和终点。"><svg><use href="#i-map"/></svg>规划路线</button><button data-prompt="请把我们刚才确定的旅行计划保存为 Markdown 文件，并提供下载链接。"><svg><use href="#i-file"/></svg>保存行程</button></div>
+            <form id="chat-form" class="composer"><textarea id="message-input" rows="2" maxlength="12000" placeholder="想去哪里？告诉我你的目的地、时间和期待…" aria-label="输入旅行问题"></textarea><div class="composer-footer"><span><span class="tiny-dot"></span>连接真实天气与地图，让计划有据可依</span><button id="send-button" class="send-button" type="submit" aria-label="发送消息" disabled><svg><use href="#i-arrow"/></svg></button><button id="stop-button" class="send-button stop" type="button" aria-label="停止生成" hidden><svg><use href="#i-stop"/></svg></button></div></form>
+            <p class="composer-hint">Enter 发送 · Shift + Enter 换行 <span>天气与路线以实际查询为准，出行前请核实最新情况</span></p>
+          </div>
+        </section>
+        <aside class="context-panel" aria-label="旅程资料与工具">
+          <div class="context-heading"><h2>旅程锦囊</h2><span>为你的下一站做好准备</span></div>
+          <div class="destination-card" id="destination-card"><div class="destination-icon"><svg><use href="#i-pin"/></svg></div><div><small>心之所向，即是远方</small><strong id="destination-name">你的下一站</strong><p id="destination-detail">聊聊想去的地方，我们一起出发。</p></div><span class="destination-star">✦</span></div>
+          <div class="context-tabs" role="tablist"><button class="active" role="tab" aria-selected="true" data-tab="knowledge">旅行资料</button><button role="tab" aria-selected="false" data-tab="files">行程文件<span id="files-count">0</span></button><button role="tab" aria-selected="false" data-tab="tools">工具</button></div>
+          <section id="tab-knowledge" class="tab-content">
+            <div class="section-mini-title"><strong>专属于这段旅程的知识</strong><span id="kb-status" class="pill">待检测</span></div><p class="context-description">上传攻略、预算或旅行偏好，助手会结合你的资料制定计划。</p>
+            <label class="upload-zone" id="upload-zone" for="file-input"><span class="upload-icon"><svg><use href="#i-upload"/></svg></span><strong>点击或拖入旅行资料</strong><small>TXT、Markdown、PDF · 最大 10 MB</small><input id="file-input" type="file" accept=".txt,.md,.pdf" hidden></label>
+            <div id="upload-status" class="inline-status" role="status"></div>
+            <div class="list-heading"><span>已添加的资料</span><span id="documents-count">0 份</span></div><div id="document-list" class="document-list"><div class="empty-state"><svg><use href="#i-book"/></svg><p>好的旅行，也有自己的参考书</p><small>添加第一份资料，让行程更懂你</small></div></div>
+            <form id="knowledge-search-form" class="knowledge-search"><input id="knowledge-query" placeholder="检索当前旅程的资料…" maxlength="3000" aria-label="知识库检索问题"><button aria-label="检索资料"><svg><use href="#i-search"/></svg></button></form><div id="knowledge-results"></div>
+            <div class="private-note"><svg><use href="#i-check"/></svg>资料仅在当前旅程中检索与引用</div>
+          </section>
+          <section id="tab-files" class="tab-content" hidden><p class="context-description">对助手说「保存行程」，这里就会出现可以下载的文件。</p><div id="file-list"></div><div class="tip-note">文件以 UTF-8 保存，适合分享与继续编辑。重名文件会保留，请使用新的文件名。</div></section>
+          <section id="tab-tools" class="tab-content" hidden><p class="context-description">把灵感连接到真实世界。查询失败时，助手会明确告诉你。</p><div id="tool-list"></div><div class="tip-note">公共地图服务可能限流；驾车路线为估计值，不包含实时交通。</div></section>
+          <div class="context-bottom"><span>✧</span><p>不必把每一步都想好。<br>先说出想去的方向就好。</p></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
